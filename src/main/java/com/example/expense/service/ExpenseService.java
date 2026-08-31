@@ -110,4 +110,12 @@ public class ExpenseService {
                 updatedExpense.getUser().getName()
         );
     }
+    public void deleteExpense(Long id) {
+        Expense expense = expenseRepository.findById(id)
+                .orElseThrow(() ->
+                        new ExpNotFound(
+                                "Expense not found with id: " + id
+                        ));
+        expenseRepository.delete(expense);
+    }
 }
