@@ -3,9 +3,15 @@ import com.example.expense.dto.CreateExpenseRequest;
 import com.example.expense.dto.ExpenseResponse;
 import com.example.expense.service.ExpenseService;
 import lombok.RequiredArgsConstructor;
+
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 @RestController
 @RequestMapping("/api/expenses")
 @RequiredArgsConstructor
@@ -19,4 +25,10 @@ public class ExpenseController {
                 .status(HttpStatus.CREATED)
                 .body(expense);
     }
+    @GetMapping
+    public ResponseEntity<List<ExpenseResponse>> getAllExpenses() {
+        List<ExpenseResponse> expenses = expenseService.getAllExpenses();
+        return ResponseEntity.ok(expenses);
+    }
+    
 }

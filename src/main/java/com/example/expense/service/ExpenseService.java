@@ -9,6 +9,7 @@ import com.example.expense.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
+import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ExpenseService {
@@ -36,4 +37,19 @@ public class ExpenseService {
                 savedExpense.getUser().getName()
         );
 }
+    public List<ExpenseResponse> getAllExpenses() {
+        List<Expense> expenses = expenseRepository.findAll();
+        return expenses.stream()
+                .map(expense -> new ExpenseResponse(
+                        expense.getId(),
+                        expense.getTitle(),
+                        expense.getAmount(),
+                        expense.getDescription(),
+                        expense.getStatus(),
+                        expense.getCreatedAt(),
+                        expense.getUser().getId(),
+                        expense.getUser().getName()
+                ))
+                .toList();
+    }
 }
