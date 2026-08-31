@@ -52,4 +52,18 @@ public class ExpenseService {
                 ))
                 .toList();
     }
+    public ExpenseResponse getExpenseById(Long id) {
+        Expense expense = expenseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Expense not found with id: " + id));
+        return new ExpenseResponse(
+                expense.getId(),
+                expense.getTitle(),
+                expense.getAmount(),
+                expense.getDescription(),
+                expense.getStatus(),
+                expense.getCreatedAt(),
+                expense.getUser().getId(),
+                expense.getUser().getName()
+        );
+    }
 }

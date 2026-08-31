@@ -25,6 +25,11 @@ public class ExpenseController {
                 .status(HttpStatus.CREATED)
                 .body(expense);
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<ExpenseResponse> getExpenseById(@PathVariable Long id) {
+        ExpenseResponse expense = expenseService.getExpenseById(id);
+        return ResponseEntity.ok(expense);
+    }
     @GetMapping
     public ResponseEntity<List<ExpenseResponse>> getAllExpenses() {
         List<ExpenseResponse> expenses = expenseService.getAllExpenses();
