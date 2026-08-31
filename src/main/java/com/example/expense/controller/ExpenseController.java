@@ -2,6 +2,7 @@ package com.example.expense.controller;
 import com.example.expense.dto.CreateExpenseRequest;
 import com.example.expense.dto.ExpenseResponse;
 import com.example.expense.service.ExpenseService;
+import com.example.*;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -35,5 +36,11 @@ public class ExpenseController {
         List<ExpenseResponse> expenses = expenseService.getAllExpenses();
         return ResponseEntity.ok(expenses);
     }
-    
+    @PutMapping("/{id}")
+    public ResponseEntity<ExpenseResponse> updateExpense(
+            @PathVariable Long id,
+            @RequestBody CreateExpenseRequest request) {
+        ExpenseResponse expense = expenseService.updateExpense(id, request);
+        return ResponseEntity.ok(expense);
+    }
 }
