@@ -17,6 +17,7 @@ public class Expense {
     private Long id;
     private String title;
     private Double amount;
+    private String description;
     @Enumerated(EnumType.STRING)
     private ExpenseStatus status;
     private LocalDateTime createdAt;
