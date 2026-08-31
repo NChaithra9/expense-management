@@ -4,6 +4,7 @@ import com.example.expense.dto.ExpenseResponse;
 import com.example.expense.entity.Expense;
 import com.example.expense.entity.ExpenseStatus;
 import com.example.expense.entity.User;
+import com.example.expense.exception.ExpNotFound;
 import com.example.expense.repository.ExpenseRepository;
 import com.example.expense.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +18,7 @@ public class ExpenseService {
     private final UserRepository userRepository;
     public ExpenseResponse createExpense(CreateExpenseRequest request) {
         User user = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + request.getUserId()));
+                .orElseThrow(() -> new ExpNotFound("User not found with id: " + request.getUserId()));
         Expense expense = new Expense();
         expense.setTitle(request.getTitle());
         expense.setDescription(request.getDescription());
@@ -54,7 +55,7 @@ public class ExpenseService {
     }
     public ExpenseResponse getExpenseById(Long id) {
         Expense expense = expenseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Expense not found with id: " + id));
+                .orElseThrow(() -> new ExpNotFound("Expense not found with id: " + id));
         return new ExpenseResponse(
                 expense.getId(),
                 expense.getTitle(),
